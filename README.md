@@ -1,26 +1,25 @@
 # dsh-Zpaper
 
-让 DeepSeek Harness **全部 UI** 继承 Wallpaper Engine 壁纸的 **iOS 液态玻璃** 效果。
+让 DeepSeek Harness **全部 UI** 继承动态壁纸的 **iOS 液态玻璃** 效果。
 
-`dsh-plugin-wallpaper-engine` 只把毛玻璃作用在输入框与消息气泡上；侧边栏、右侧 Explorer、底部面板、按钮、对话框、代码块等仍是实体深色底。**dsh-Zpaper** 是它的 companion 插件：壁纸激活（`body[data-we-wallpaper]`）时，把所有面板统一为半透明毛玻璃，让壁纸在整个界面透出。
+壁纸背景只让输入框与消息气泡毛玻璃化；侧边栏、右侧面板、底部面板、按钮、对话框、代码块、壁纸选择器等仍是实体深色底。**dsh-Zpaper** 在壁纸激活（`body[data-we-wallpaper]`）时，把所有 UI 表面统一为半透明毛玻璃，让壁纸透出整个界面。
 
 未激活壁纸时本插件零影响（CSS 全部挂在 `body[data-we-wallpaper]` 选择器下）。
 
 ## 特性
 
-- 左侧会话栏、右侧 Explorer/工作区面板、底部面板 → 毛玻璃
-- 新会话按钮、输入区按钮、设置选择器、主题块、壁纸行按钮、记忆按钮 → 半透明
-- 设置对话框、代码块 → 毛玻璃（略高不透明度保可读性）
+- 左侧会话栏、右侧面板、底部面板 → 毛玻璃
+- 新会话按钮、输入区按钮、设置选择器、主题块、记忆按钮 → 半透明
+- 代码块（`md-code-block`，含 banner 头与高亮 pre）→ 毛玻璃
+- 设置对话框、壁纸选择器（含原生 select）→ 毛玻璃/半透明
 - 纯 CSS 注入：无 React、无运行时依赖、无 host 行为
-- 与壁纸引擎插件解耦：壁纸层由 `dsh-plugin-wallpaper-engine` 提供，Zpaper 只负责玻璃化
 
 ## 前置条件
 
 | 依赖 | 说明 |
 |---|---|
 | [DSH Desktop](https://github.com/myYangyunfan/dsh_desktop)（DeepSeek Harness） | 任意已部署版本，需支持 web profile bundle |
-| [dsh-plugin-wallpaper-engine](https://github.com/elysia395/dsh-wallpaper-engine) | 提供壁纸层、遮罩与设置项（`dsh plugin --profile web add dsh-plugin-wallpaper-engine`） |
-| Wallpaper Engine（Steam app 431960） | 本机已安装并至少有一个 Video/Web 类型壁纸 |
+| 动态壁纸背景 | 已启用壁纸（设置中选中一个可播放壁纸） |
 
 ## 安装
 
@@ -60,18 +59,18 @@ corepack pnpm add link:C:/Users/<你>/.dsh/local-plugins/dsh-Zpaper
 
 同样在 `package.json` 的 `dsh.profile.bundles` 中注册 `"dsh-Zpaper"` 后重启。
 
-> 注意：`corepack pnpm` 是 web profile 唯一合法的包管理器（见 AGENTS.md 约束），**不要混用 npm install**。
+> 注意：`corepack pnpm` 是 web profile 唯一合法的包管理器，**不要混用 npm install**。
 
 ## 使用
 
 1. 打开 DSH 桌面端。
-2. 设置 → 通用设置 → **Wallpaper Engine**，从下拉选择一个可播放壁纸（Video/Web 类型，Scene 类型不可播放）。
+2. 设置 → 通用设置 → **壁纸**，选择一个可播放壁纸。
 3. 全部界面面板即变为毛玻璃；未选壁纸时恢复默认主题。
 
 ## 验证
 
-- 左侧栏、右侧 Explorer、底部面板出现毛玻璃（壁纸透出）。
-- 打开设置对话框：全宽 800px、说明文本横向排版、下拉菜单正常弹出。
+- 左侧栏、右侧面板、底部面板、代码块、壁纸选择器均出现毛玻璃（壁纸透出）。
+- 打开设置对话框：全宽、说明文本横向排版、下拉菜单正常弹出。
 - 检查 web profile 启动日志无 `[fatal]`。
 
 ## 卸载
@@ -91,20 +90,20 @@ corepack pnpm remove dsh-Zpaper
 
 - **host 半边**（`lib/index.mjs`）：空 `apply`，仅满足 cordis loader 的入口要求。
 - **client 半边**（`lib/client.js`）：`window.__ModuleLoader__.load` 注册，页面加载即注入一个 `<style>`，规则全部以 `body[data-we-wallpaper]` 为前缀：
-  1. **令牌层**：把 `--dsw-specific-sidebar-fill`、`--dsw-alias-bg-*`、按钮填充等背景令牌强制为半透明白（`!important`，对抗同特异性的深色主题令牌）。
+  1. **令牌层**：把 `--dsw-specific-sidebar-fill`、`--dsw-alias-bg-*`、`--dsw-alias-markdown-code-block*`、按钮填充等背景令牌强制为半透明白（`!important`，对抗同特异性的深色主题令牌）。
   2. **区域级毛玻璃**：左侧栏列 / 右侧详情列 / 右侧面板（`.dxPSYW_panel`）/ 底部面板（`.dxPSYW_bottomPanel`）。
   3. **区域内表面置透明**：pane / tabBar / sidebar root 去实体背景，避免嵌套双重模糊。
-  4. **按钮与浮层**：新会话、输入区、设置选择器、主题块、记忆按钮（`#mem-open`）、设置对话框、代码块等。
+  4. **代码块**：`md-code-block` 容器、banner 头、高亮 pre（`.shiki`/`.language-*`）以更高特异性强制玻璃化。
+  5. **按钮与浮层**：新会话、输入区、设置选择器、主题块、记忆按钮（`#mem-open`）、设置对话框、壁纸选择器 select。
 
-### 关键技术决策：模糊用 `::before` 伪元素承载
+### 关键技术决策
 
-区域容器（侧栏/面板/对话框）上的 `backdrop-filter` **会创建包含块（containing block）**，把容器内 `position: fixed` 的弹层（设置对话框、下拉菜单）困在容器尺寸内——曾导致设置对话框被压到侧栏宽度、说明文字逐字换行呈「竖排」。因此：
-
-- 区域/对话框的模糊效果全部由 `::before` 伪元素承载（伪元素自身无后代，不产生包含块副作用）；
-- 按钮等小表面只做半透明底，不加重模糊。
+1. **模糊用 `::before` 伪元素承载**：区域容器（侧栏/面板/对话框）上的 `backdrop-filter` 会创建包含块（containing block），把容器内 `position: fixed` 的弹层（设置对话框、下拉菜单）困在容器尺寸内。因此区域/对话框的模糊效果由 `::before` 伪元素承载，按钮等小表面只做半透明底。
+2. **令牌覆盖 + 高特异性元素规则双保险**：代码块等表面同时靠令牌覆盖（改变量值）与高特异性选择器（`body[data-we-wallpaper] pre[class*="shiki"]` 等）压过壳内更高特异性的样式。
 
 ## 版本历史
 
+- **v0.1.1**（2026-08-17）：代码块（`md-code-block`/banner/高亮 pre）与壁纸选择器 select 玻璃化。
 - **v0.1.0**（2026-08-17）：首个发布版。由 `dsh-wallpaper-glass-fix` 更名封装；修复 `backdrop-filter` 包含块导致设置对话框被压窄的 BUG。
 
 ## License

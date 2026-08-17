@@ -1,7 +1,7 @@
 {
   "name": "dsh-Zpaper",
-  "version": "0.1.0",
-  "description": "ZPaper — 让 DSH 全部 UI 继承 Wallpaper Engine 壁纸的 iOS 液态玻璃效果。dsh-plugin-wallpaper-engine 的 companion：壁纸激活时把左侧栏、右侧 Explorer、底部面板、按钮、对话框、代码块等所有表面统一为毛玻璃半透明。纯 CSS 注入，无运行时依赖。",
+  "version": "0.1.1",
+  "description": "ZPaper — DSH 动态壁纸全界面 iOS 液态玻璃主题插件：壁纸激活时把左侧栏、右侧面板、底部面板、按钮、对话框、代码块、壁纸选择器等所有 UI 表面统一为毛玻璃半透明，让壁纸透出整个界面。纯 CSS 注入，无运行时依赖。",
   "type": "module",
   "main": "./lib/index.mjs",
   "repository": {
