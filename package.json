@@ -1,7 +1,7 @@
 {
   "name": "dsh-Zpaper",
-  "version": "0.1.1",
-  "description": "ZPaper — DSH 动态壁纸全界面 iOS 液态玻璃主题插件：壁纸激活时把左侧栏、右侧面板、底部面板、按钮、对话框、代码块、壁纸选择器等所有 UI 表面统一为毛玻璃半透明，让壁纸透出整个界面。纯 CSS 注入，无运行时依赖。",
+  "version": "0.1.2",
+  "description": "ZPaper — DSH 动态壁纸全界面 iOS 液态玻璃主题插件：壁纸激活时把左侧栏、右侧面板、底部面板、按钮、对话框、代码块、壁纸选择器等所有 UI 表面统一为毛玻璃半透明，让壁纸透出整个界面。壁纸选择器接管为玻璃下拉（原生 select 弹层无法 CSS 毛玻璃）。纯 CSS 注入 + 轻量 DOM 接管，无运行时依赖。",
   "type": "module",
   "main": "./lib/index.mjs",
   "repository": {
