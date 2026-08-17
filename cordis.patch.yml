@@ -1,0 +1,4 @@
+# dsh-Zpaper bundle：Node half 空 apply，行为全在 client（CSS 注入）
+- insert:
+    - id: zpaper
+      name: 'dsh-Zpaper'

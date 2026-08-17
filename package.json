@@ -1,0 +1,44 @@
+{
+  "name": "dsh-Zpaper",
+  "version": "0.1.0",
+  "description": "ZPaper — 让 DSH 全部 UI 继承 Wallpaper Engine 壁纸的 iOS 液态玻璃效果。dsh-plugin-wallpaper-engine 的 companion：壁纸激活时把左侧栏、右侧 Explorer、底部面板、按钮、对话框、代码块等所有表面统一为毛玻璃半透明。纯 CSS 注入，无运行时依赖。",
+  "type": "module",
+  "main": "./lib/index.mjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZHANG-923-ZE/dsh-Zpaper.git"
+  },
+  "homepage": "https://github.com/ZHANG-923-ZE/dsh-Zpaper#readme",
+  "bugs": {
+    "url": "https://github.com/ZHANG-923-ZE/dsh-Zpaper/issues"
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.mjs"
+    },
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ],
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "wallpaper",
+    "liquid-glass",
+    "theme"
+  ],
+  "license": "MIT"
+}
